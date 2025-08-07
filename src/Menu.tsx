@@ -1,389 +1,263 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { FiPhone, FiMail } from 'react-icons/fi';
 
-// Create wrapper components for footer icons only
-const PhoneIcon = FiPhone as React.ComponentType<React.SVGProps<SVGSVGElement>>;
-const MailIcon = FiMail as React.ComponentType<React.SVGProps<SVGSVGElement>>;
+const Menu: React.FC = () => {
+  const [isScrolled, setIsScrolled] = useState(false);
 
-const Menu = () => {
+  useEffect(() => {
+    const handleScroll = () => {
+      setIsScrolled(window.scrollY > 50);
+    };
+
+    window.addEventListener('scroll', handleScroll);
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
   const menuItems = {
     coffee: [
-      { name: "House Coffee", prices: { small: "$2.00", medium: "$2.25", large: "$2.50" }, description: "Our signature house blend coffee" },
-      { name: "Cafe au Lait", prices: { small: "$2.25", medium: "$2.50", large: "$2.75" }, description: "Coffee with steamed milk, French style" },
-      { name: "Espresso", prices: { small: "$2.00", medium: "$2.50", large: null }, description: "Pure espresso shot, rich and bold" },
-      { name: "Espresso Con Panna", prices: { small: "$2.50", medium: "$3.00", large: null }, description: "Espresso topped with whipped cream" },
-      { name: "Macchiato", prices: { small: "$2.50", medium: "$2.75", large: null }, description: "Espresso with a dollop of steamed milk foam" },
-      { name: "Cappuccino", prices: { small: "$3.50", medium: "$3.75", large: "$4.00" }, description: "Equal parts espresso, steamed milk, and foam" },
-      { name: "Cafe Latte", prices: { small: "$3.25", medium: "$3.75", large: "$4.00" }, description: "Espresso with steamed milk and light foam" },
-      { name: "Vanilla Latte", prices: { small: "$3.50", medium: "$4.00", large: "$4.25" }, description: "Cafe latte with vanilla syrup" },
-      { name: "Caramel Macchiato", prices: { small: "$3.50", medium: "$4.00", large: "$4.25" }, description: "Vanilla latte with caramel drizzle" },
-      { name: "Cafe Mocha", prices: { small: "$3.50", medium: "$4.00", large: "$4.25" }, description: "Espresso with chocolate and steamed milk" },
-      { name: "White Chocolate Mocha", prices: { small: "$3.50", medium: "$4.00", large: "$4.25" }, description: "Mocha made with white chocolate" },
-      { name: "Americano", prices: { small: "$2.50", medium: "$2.75", large: "$3.00" }, description: "Espresso with hot water" },
-      { name: "Depth Charge", prices: { small: "$3.00", medium: "$3.25", large: "$3.50" }, description: "Coffee with an extra shot of espresso" }
+      { name: "Espresso", prices: { small: "$3.50", medium: "$4.00", large: "$4.50" } },
+      { name: "Americano", prices: { small: "$4.00", medium: "$4.50", large: "$5.00" } },
+      { name: "Cappuccino", prices: { small: "$4.50", medium: "$5.00", large: "$5.50" } },
+      { name: "Latte", prices: { small: "$4.50", medium: "$5.00", large: "$5.50" } },
+      { name: "Mocha", prices: { small: "$5.00", medium: "$5.50", large: "$6.00" } },
+      { name: "Macchiato", prices: { small: "$4.00", medium: "$4.50", large: "$5.00" } }
     ],
     uncoffees: [
-      { name: "Hot Chocolate Fantasia", prices: { small: "$3.25", medium: "$3.50", large: "$3.75" }, description: "Rich hot chocolate with whipped cream and chocolate shavings" },
-      { name: "Steamed Hot Chocolate", prices: { small: "$3.25", medium: "$3.50", large: "$3.75" }, description: "Classic hot chocolate made with steamed milk" },
-      { name: "Hot Spiced Milk", prices: { small: "$2.75", medium: "$3.00", large: "$3.25" }, description: "Warm milk with aromatic spices" },
-      { name: "Steamed Milk (plain)", prices: { small: "$2.50", medium: "$2.75", large: "$3.00" }, description: "Simple steamed milk, perfect for soothing" },
-      { name: "Hot Spiced Cider", prices: { small: null, medium: "$2.50", large: null }, description: "Warm apple cider with seasonal spices" },
-      { name: "Chai Latte", prices: { small: "$3.50", medium: "$3.75", large: "$4.00" }, description: "Spiced tea blend with steamed milk" },
-      { name: "Milk", prices: { small: "$2.00", medium: "$2.25", large: "$2.50" }, description: "Fresh cold milk" }
+      { name: "Hot Chocolate", prices: { small: "$4.50", medium: "$5.00", large: "$5.50" } },
+      { name: "Chai Latte", prices: { small: "$4.50", medium: "$5.00", large: "$5.50" } },
+      { name: "Matcha Latte", prices: { small: "$5.00", medium: "$5.50", large: "$6.00" } },
+      { name: "Golden Milk", prices: { small: "$5.00", medium: "$5.50", large: "$6.00" } }
     ],
     frappes: [
-      { name: "Coffee", prices: { small: "$4.00", medium: "$4.50", large: null }, description: "Classic blended coffee frappe with ice" },
-      { name: "Mocha", prices: { small: "$4.00", medium: "$4.50", large: null }, description: "Chocolate and coffee blended with ice and cream" },
-      { name: "Vanilla Latte", prices: { small: "$4.00", medium: "$4.50", large: null }, description: "Vanilla-flavored coffee frappe" },
-      { name: "Caramel Latte", prices: { small: "$4.25", medium: "$4.75", large: null }, description: "Caramel-flavored coffee frappe with whipped cream" }
+      { name: "Coffee Frappe", prices: { small: "$5.50", medium: "$6.00", large: "$6.50" } },
+      { name: "Mocha Frappe", prices: { small: "$6.00", medium: "$6.50", large: "$7.00" } },
+      { name: "Vanilla Frappe", prices: { small: "$5.50", medium: "$6.00", large: "$6.50" } },
+      { name: "Strawberry Frappe", prices: { small: "$6.00", medium: "$6.50", large: "$7.00" } }
     ],
     extras: [
-      { name: "Espresso Shots", price: "$0.50", description: "Add an extra shot of espresso to any drink" },
-      { name: "Chocolate", price: "$0.50", description: "Rich chocolate syrup for your favorite drinks" },
-      { name: "White Chocolate", price: "$0.50", description: "Creamy white chocolate syrup" },
-      { name: "Whipped Cream", price: "$0.50", description: "House-made whipped cream topping" },
-      { name: "Torani Flavors", price: "$0.50", description: "Vanilla, caramel, hazelnut, or seasonal flavors" },
-      { name: "Soy Milk", price: "$0.50", description: "Alternative milk option for your drinks" }
+      { name: "Extra Shot", prices: { small: "$1.00" } },
+      { name: "Flavored Syrup", prices: { small: "$0.50" } },
+      { name: "Alternative Milk", prices: { small: "$0.75" } },
+      { name: "Whipped Cream", prices: { small: "$0.50" } }
     ],
     teas: [
-      { name: "Green-Honey Ginseng", price: "$2.00", description: "Refreshing green tea with honey and ginseng" },
-      { name: "Peppermint", price: "$2.00", description: "Invigorating peppermint leaves for a fresh taste" },
-      { name: "Chamomile", price: "$2.00", description: "Soothing chamomile flowers for relaxation" },
-      { name: "Ginseng Peppermint", price: "$2.00", description: "Energizing blend of ginseng and peppermint" },
-      { name: "Orange Gingermint", price: "$2.00", description: "Zesty orange with ginger and mint notes" },
-      { name: "Wintergreen", price: "$2.00", description: "Cool and refreshing wintergreen flavor" },
-      { name: "Lemon Chamomile", price: "$2.00", description: "Calming chamomile with bright lemon essence" }
+      { name: "Earl Grey", prices: { small: "$3.50", medium: "$4.00" } },
+      { name: "Chamomile", prices: { small: "$3.50", medium: "$4.00" } },
+      { name: "Green Tea", prices: { small: "$3.50", medium: "$4.00" } },
+      { name: "Peppermint", prices: { small: "$3.50", medium: "$4.00" } },
+      { name: "Rooibos", prices: { small: "$3.50", medium: "$4.00" } }
     ],
     bagels: [
-      { name: "Untoasted, nothing on it", price: "$1.50", description: "Plain bagel, no toppings" },
-      { name: "Toasted, nothing on it", price: "$2.00", description: "Toasted bagel, no toppings" },
-      { name: "With Butter or Jam", price: "$3.00", description: "Bagel with your choice of butter or jam" },
-      { name: "With Butter and Jam", price: "$3.50", description: "Bagel with both butter and jam" },
-      { name: "With Cream Cheese", price: "$3.50", description: "Bagel with cream cheese" },
-      { name: "With Cream Cheese and Tomato", price: "$4.00", description: "Bagel with cream cheese and fresh tomato" },
-      { name: "With Peanut Butter or Jelly", price: "$3.00", description: "Bagel with your choice of peanut butter or jelly" },
-      { name: "With Peanut Butter and Jelly", price: "$3.50", description: "Bagel with both peanut butter and jelly" },
-      { name: "With Nutella", price: "$3.50", description: "Bagel with Nutella spread" },
-      { name: "With Cream Cheese and Garden Vegetables", price: "$5.00", description: "Bagel with cream cheese and fresh garden vegetables" },
-      { name: "With Lox, Cream Cheese, Onion and Capers", price: "$9.50", description: "Classic lox bagel with cream cheese, onion and capers" },
-      { name: "With Ham, Egg and Cheese", price: "$4.95", description: "Bagel with ham, egg and cheese" },
-      { name: "With Sausage, Egg and Cheese", price: "$4.95", description: "Bagel with sausage, egg and cheese" },
-      { name: "With Turkey, Egg and Cheese", price: "$4.95", description: "Bagel with turkey, egg and cheese" },
-      { name: "With Bacon, Egg and Cheese", price: "$5.25", description: "Bagel with bacon, egg and cheese" },
-      { name: "With Tuna and Hard Boiled Egg", price: "$4.95", description: "Bagel with tuna and hard boiled egg" },
-      { name: "With Cream Cheese and Bacon", price: "$5.00", description: "Bagel with cream cheese and bacon" },
-      { name: "With Egg and Cheese", price: "$4.00", description: "Bagel with egg and cheese" },
-      { name: "BLT (Bacon, Lettuce and Tomato)", price: "$5.50", description: "Classic BLT on a bagel" }
+      { name: "Plain Bagel", prices: { small: "$2.50" } },
+      { name: "Everything Bagel", prices: { small: "$3.00" } },
+      { name: "Blueberry Bagel", prices: { small: "$3.00" } },
+      { name: "Cinnamon Raisin", prices: { small: "$3.00" } },
+      { name: "Jalapeño Cheddar", prices: { small: "$3.50" } }
     ],
-         croissants: [
-       { name: "Toasted with Sausage, Egg and Cheese", price: "$5.50", description: "Toasted croissant with sausage, egg and cheese" },
-       { name: "Toasted with Ham, Egg and Cheese", price: "$5.50", description: "Toasted croissant with ham, egg and cheese" },
-       { name: "Toasted with Turkey, Egg and Cheese", price: "$5.50", description: "Toasted croissant with turkey, egg and cheese" },
-       { name: "Toasted with Bacon, Egg and Cheese", price: "$5.95", description: "Toasted croissant with bacon, egg and cheese" },
-       { name: "Toasted with Tuna and Hard Boiled Egg", price: "$5.50", description: "Toasted croissant with tuna and hard boiled egg" },
-       { name: "Toasted with Egg and Cheese", price: "$4.50", description: "Toasted croissant with egg and cheese" },
-       { name: "BLT (Bacon, Lettuce and Tomato)", price: "$6.25", description: "Classic BLT on a toasted croissant" }
-     ],
-     foodExtras: [
-       { name: "Add Egg", price: "$1.25", description: "Add a fresh egg to any bagel or croissant" },
-       { name: "Add Cheese", price: "$1.25", description: "Add cheese to any bagel or croissant" },
-       { name: "Add Bacon (1 strip)", price: "$0.95", description: "Add a crispy bacon strip to any item" },
-       { name: "Add Ham, Turkey or Tuna", price: "$1.75", description: "Add your choice of ham, turkey, or tuna" }
-     ]
+    croissants: [
+      { name: "Butter Croissant", prices: { small: "$3.50" } },
+      { name: "Chocolate Croissant", prices: { small: "$4.00" } },
+      { name: "Almond Croissant", prices: { small: "$4.50" } },
+      { name: "Ham & Cheese", prices: { small: "$4.50" } }
+    ],
+    addons: [
+      { name: "Cream Cheese", prices: { small: "$1.00" } },
+      { name: "Butter", prices: { small: "$0.50" } },
+      { name: "Jam", prices: { small: "$0.75" } },
+      { name: "Honey", prices: { small: "$0.50" } }
+    ]
   };
 
-    return (
-    <div className="relative bg-gradient-rainbow font-sans">
-      <div className="w-full min-h-screen bg-color-white-solid">
-                                    {/* Announcement Bar */}
-        <div className="fixed top-0 left-0 right-0 z-50 bg-gradient-sunset border-b border-pink-vibrant">
-          <div className="px-20 py-2 text-center">
-                       <p className="text-sm text-white font-medium">
-                           Pickup orders can be made by phone call at <a href="tel:+14153797119" className="text-yellow-vibrant hover:text-white transition-colors font-bold">(415) 379-7119</a> • We are a cash-only business
-           </p>
-          </div>
-        </div>
+  return (
+    <div className="min-h-screen bg-white">
+      {/* Announcement Bar */}
+      <div className="bg-gradient-amber text-white py-3 px-4 text-center border-b-2 border-accent-orange">
+        <p className="text-lg font-bold">
+          🎉 Grand Opening Special! Call us at <span className="text-accent-orange">(555) 123-4567</span> for reservations
+        </p>
+      </div>
 
-                                                                         {/* Navigation */}
-            <nav className="bg-gradient-purple-pink px-20 py-8 shadow-md fixed top-0 left-0 right-0 z-50 font-sans" style={{marginTop: '32px'}}>
-            <div className="flex justify-between items-center">
-              <Link to="/" className="text-2xl font-bold text-gradient-rainbow no-underline">
+      {/* Navigation Bar */}
+      <nav className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${isScrolled ? 'bg-white shadow-lg' : 'bg-transparent'}`}>
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex justify-between items-center h-16">
+            <div className="flex-shrink-0">
+              <Link to="/" className={`text-2xl font-bold font-Ovo ${isScrolled ? 'text-accent-purple' : 'text-white'}`}>
                 The Art Bistro
               </Link>
-              <div className="flex gap-8">
-                <Link to="/" className="text-white no-underline font-bold text-xl hover:text-pink-vibrant transition-colors">Home</Link>
-                <Link to="/about" className="text-white no-underline font-bold text-xl hover:text-blue-vibrant transition-colors">About Us</Link>
-                <Link to="/menu" className="text-white no-underline font-bold text-xl hover:text-green-vibrant transition-colors">Menu</Link>
-                <Link to="/contact" className="text-white no-underline font-bold text-xl hover:text-yellow-vibrant transition-colors">Contact</Link>
-              </div>
             </div>
-          </nav>
-
-                 {/* Menu Hero Section */}
-         <div className="max-w-1280 mx-auto bg-color-white-solid rounded-lg my-20 px-20 py-20" style={{marginTop: '140px'}}>
-          <div className="text-center" style={{marginBottom: '5rem'}}>
-            <div className="text-color-grey-13 font-normal font-Ovo mb-6" style={{fontSize: '4.5rem'}}>Our Menu</div>
-            <div className="text-color-grey-13 text-2xl font-normal font-Quicksand max-w-2xl mx-auto">
-              Discover our carefully crafted selection of artisanal coffee, fresh food, and delicious pastries. 
-              Every item is made with love and the finest ingredients.
+            <div className="hidden md:block">
+              <div className="ml-10 flex items-baseline space-x-4">
+                <Link to="/" className={`px-3 py-2 rounded-md text-sm font-medium transition-colors ${isScrolled ? 'text-gray-700 hover:text-accent-purple' : 'text-white hover:text-accent-orange'}`}>
+                  Home
+                </Link>
+                <Link to="/menu" className={`px-3 py-2 rounded-md text-sm font-medium transition-colors ${isScrolled ? 'text-gray-700 hover:text-accent-purple' : 'text-white hover:text-accent-orange'}`}>
+                  Menu
+                </Link>
+                <Link to="/about" className={`px-3 py-2 rounded-md text-sm font-medium transition-colors ${isScrolled ? 'text-gray-700 hover:text-accent-purple' : 'text-white hover:text-accent-orange'}`}>
+                  About
+                </Link>
+                <Link to="/contact" className={`px-3 py-2 rounded-md text-sm font-medium transition-colors ${isScrolled ? 'text-gray-700 hover:text-accent-purple' : 'text-white hover:text-accent-orange'}`}>
+                  Contact
+                </Link>
+              </div>
             </div>
           </div>
+        </div>
+      </nav>
 
-          {/* Coffee Section */}
-          <div style={{marginBottom: '2.5rem'}}>
-            <div className="text-center mb-12">
-              <div className="text-purple-vibrant font-normal font-Ovo mb-4 text-center" style={{fontSize: '3rem'}}>
-                Espresso Bar
-              </div>
-              <div className="text-color-grey-13 text-2xl font-normal font-Quicksand">All drinks available iced, decaf, or any way you like</div>
-            </div>
+      {/* Menu Content */}
+      <div className="pt-20 pb-16 px-8">
+        <div className="max-w-4xl mx-auto">
+          {/* Menu Header */}
+          <div className="text-center mb-16">
+            <h1 className="text-6xl mb-6 text-gray-800 font-Ovo">
+              Our <span className="text-accent-purple">Menu</span>
+            </h1>
+            <div className="divider-accent-purple"></div>
+            <p className="text-2xl text-gray-600 mt-8">
+              Handcrafted with love and the finest ingredients
+            </p>
+          </div>
+
+          {/* Espresso Bar */}
+          <div className="mb-16">
+            <h2 className="text-4xl mb-8 text-accent-purple font-bold text-center">Espresso Bar</h2>
             <div className="space-y-4">
               {menuItems.coffee.map((item, index) => (
                 <div key={index} className="menu-item-container">
                   <span className="menu-item-name text-color-grey-13 text-xl font-bold font-Ovo">{item.name}</span>
                   <div className="menu-item-dots"></div>
-                  <div className="menu-item-price text-lg font-bold font-Ovo text-purple-vibrant">
-                    <span className="text-lg font-bold bg-purple-vibrant text-white px-2 py-1 rounded mr-1">S</span> {item.prices.small} <span className="mx-2">|</span> <span className="text-lg font-bold bg-purple-vibrant text-white px-2 py-1 rounded mr-1">M</span> {item.prices.medium}{item.prices.large && <><span className="mx-2">|</span> <span className="text-lg font-bold bg-purple-vibrant text-white px-2 py-1 rounded mr-1">L</span> {item.prices.large}</>}
+                  <div className="menu-item-price text-lg font-bold font-Ovo text-accent-purple">
+                    <span className="text-lg font-bold bg-accent-purple text-white px-2 py-1 rounded mr-1">S</span> {item.prices.small} <span className="mx-2">|</span> <span className="text-lg font-bold bg-accent-purple text-white px-2 py-1 rounded mr-1">M</span> {item.prices.medium}{item.prices.large && <><span className="mx-2">|</span> <span className="text-lg font-bold bg-accent-purple text-white px-2 py-1 rounded mr-1">L</span> {item.prices.large}</>}
                   </div>
                 </div>
               ))}
             </div>
           </div>
 
-          {/* The Uncoffees Section */}
-          <div style={{marginBottom: '2.5rem'}}>
-            <div className="text-center mb-12">
-              <div className="text-blue-vibrant font-normal font-Ovo mb-4 text-center" style={{fontSize: '3rem'}}>
-                The Uncoffees
-              </div>
-              <div className="text-color-grey-13 text-2xl font-normal font-Quicksand">Warm, comforting beverages without the caffeine</div>
-            </div>
+          {/* The Uncoffees */}
+          <div className="mb-16">
+            <h2 className="text-4xl mb-8 text-accent-blue font-bold text-center">The Uncoffees</h2>
             <div className="space-y-4">
               {menuItems.uncoffees.map((item, index) => (
                 <div key={index} className="menu-item-container">
                   <span className="menu-item-name text-color-grey-13 text-xl font-bold font-Ovo">{item.name}</span>
                   <div className="menu-item-dots"></div>
-                  <div className="menu-item-price text-lg font-bold font-Ovo text-blue-vibrant">
-                    {item.prices.small && item.prices.large ? (
-                      // Full S|M|L display
-                      <><span className="text-lg font-bold bg-blue-vibrant text-white px-2 py-1 rounded mr-1">S</span> {item.prices.small} <span className="mx-2">|</span> <span className="text-lg font-bold bg-blue-vibrant text-white px-2 py-1 rounded mr-1">M</span> {item.prices.medium} <span className="mx-2">|</span> <span className="text-lg font-bold bg-blue-vibrant text-white px-2 py-1 rounded mr-1">L</span> {item.prices.large}</>
-                    ) : item.prices.small ? (
-                      // S|M display (no large)
-                      <><span className="text-lg font-bold bg-blue-vibrant text-white px-2 py-1 rounded mr-1">S</span> {item.prices.small} <span className="mx-2">|</span> <span className="text-lg font-bold bg-blue-vibrant text-white px-2 py-1 rounded mr-1">M</span> {item.prices.medium}</>
-                    ) : (
-                      // Single size (medium only)
-                      <>{item.prices.medium}</>
-                    )}
+                  <div className="menu-item-price text-lg font-bold font-Ovo text-accent-blue">
+                    <span className="text-lg font-bold bg-accent-blue text-white px-2 py-1 rounded mr-1">S</span> {item.prices.small} <span className="mx-2">|</span> <span className="text-lg font-bold bg-accent-blue text-white px-2 py-1 rounded mr-1">M</span> {item.prices.medium}{item.prices.large && <><span className="mx-2">|</span> <span className="text-lg font-bold bg-accent-blue text-white px-2 py-1 rounded mr-1">L</span> {item.prices.large}</>}
                   </div>
                 </div>
               ))}
             </div>
           </div>
 
-          {/* Blended Frappes Section */}
-          <div style={{marginBottom: '2.5rem'}}>
-            <div className="text-center mb-12">
-              <div className="text-green-vibrant font-normal font-Ovo mb-4 text-center" style={{fontSize: '3rem'}}>
-                Blended Frappes
-              </div>
-              <div className="text-color-grey-13 text-2xl font-normal font-Quicksand">Cool, creamy blended drinks perfect for any season, available regular or decaf</div>
-            </div>
+          {/* Blended Frappes */}
+          <div className="mb-16">
+            <h2 className="text-4xl mb-8 text-accent-green font-bold text-center">Blended Frappes</h2>
             <div className="space-y-4">
               {menuItems.frappes.map((item, index) => (
                 <div key={index} className="menu-item-container">
                   <span className="menu-item-name text-color-grey-13 text-xl font-bold font-Ovo">{item.name}</span>
                   <div className="menu-item-dots"></div>
-                  <div className="menu-item-price text-lg font-bold font-Ovo text-green-vibrant">
-                    {item.prices.small && item.prices.large ? (
-                      // Full S|M|L display
-                      <><span className="text-lg font-bold bg-green-vibrant text-white px-2 py-1 rounded mr-1">S</span> {item.prices.small} <span className="mx-2">|</span> <span className="text-lg font-bold bg-green-vibrant text-white px-2 py-1 rounded mr-1">M</span> {item.prices.medium} <span className="mx-2">|</span> <span className="text-lg font-bold bg-green-vibrant text-white px-2 py-1 rounded mr-1">L</span> {item.prices.large}</>
-                    ) : item.prices.small ? (
-                      // S|M display (no large)
-                      <><span className="text-lg font-bold bg-green-vibrant text-white px-2 py-1 rounded mr-1">S</span> {item.prices.small} <span className="mx-2">|</span> <span className="text-lg font-bold bg-green-vibrant text-white px-2 py-1 rounded mr-1">M</span> {item.prices.medium}</>
-                    ) : (
-                      // Single size (medium only)
-                      <>{item.prices.medium}</>
-                    )}
+                  <div className="menu-item-price text-lg font-bold font-Ovo text-accent-green">
+                    <span className="text-lg font-bold bg-accent-green text-white px-2 py-1 rounded mr-1">S</span> {item.prices.small} <span className="mx-2">|</span> <span className="text-lg font-bold bg-accent-green text-white px-2 py-1 rounded mr-1">M</span> {item.prices.medium}{item.prices.large && <><span className="mx-2">|</span> <span className="text-lg font-bold bg-accent-green text-white px-2 py-1 rounded mr-1">L</span> {item.prices.large}</>}
                   </div>
                 </div>
               ))}
             </div>
           </div>
 
-          {/* Creative Extras Section */}
-          <div style={{marginBottom: '2.5rem'}}>
-            <div className="text-center mb-12">
-              <div className="text-pink-vibrant font-normal font-Ovo mb-4 text-center" style={{fontSize: '3rem'}}>
-                Creative Extras
-              </div>
-              <div className="text-color-grey-13 text-2xl font-normal font-Quicksand">Customize your perfect drink with our add-ons</div>
-            </div>
+          {/* Creative Extras */}
+          <div className="mb-16">
+            <h2 className="text-4xl mb-8 text-accent-pink font-bold text-center">Creative Extras</h2>
             <div className="space-y-4">
               {menuItems.extras.map((item, index) => (
                 <div key={index} className="menu-item-container">
                   <span className="menu-item-name text-color-grey-13 text-xl font-bold font-Ovo">{item.name}</span>
                   <div className="menu-item-dots"></div>
-                  <span className="menu-item-price text-2xl font-bold font-Ovo text-pink-vibrant">{item.price}</span>
+                  <div className="menu-item-price text-lg font-bold font-Ovo text-accent-pink">
+                    {item.prices.small}
+                  </div>
                 </div>
               ))}
             </div>
           </div>
 
-          {/* Herb Teas Section */}
-          <div style={{marginBottom: '2.5rem'}}>
-            <div className="text-center mb-12">
-              <div className="text-teal-vibrant font-normal font-Ovo mb-4 text-center" style={{fontSize: '3rem'}}>
-                Herb Teas
-              </div>
-              <div className="text-color-grey-13 text-2xl font-normal font-Quicksand">Soothing herbal blends for relaxation and wellness</div>
-            </div>
+          {/* Herb Teas */}
+          <div className="mb-16">
+            <h2 className="text-4xl mb-8 text-accent-orange font-bold text-center">Herb Teas</h2>
             <div className="space-y-4">
               {menuItems.teas.map((item, index) => (
                 <div key={index} className="menu-item-container">
                   <span className="menu-item-name text-color-grey-13 text-xl font-bold font-Ovo">{item.name}</span>
                   <div className="menu-item-dots"></div>
-                  <span className="menu-item-price text-2xl font-bold font-Ovo text-teal-vibrant">{item.price}</span>
+                  <div className="menu-item-price text-lg font-bold font-Ovo text-accent-orange">
+                    <span className="text-lg font-bold bg-accent-orange text-white px-2 py-1 rounded mr-1">S</span> {item.prices.small} <span className="mx-2">|</span> <span className="text-lg font-bold bg-accent-orange text-white px-2 py-1 rounded mr-1">M</span> {item.prices.medium}
+                  </div>
                 </div>
               ))}
             </div>
           </div>
 
-                     {/* Bagels Section */}
-           <div style={{marginBottom: '2.5rem'}}>
-             <div className="text-center mb-12">
-               <div className="text-indigo-vibrant font-normal font-Ovo mb-4 text-center" style={{fontSize: '3rem'}}>
-                 Bagels
-               </div>
-                               <div className="text-color-grey-13 text-2xl font-normal font-Quicksand">Served on freshly made Asiago, All Seeded, Sesame, Plain, Cinnamon Raisin, or Whole Wheat bagels</div>
-             </div>
+          {/* Bagels */}
+          <div className="mb-16">
+            <h2 className="text-4xl mb-8 text-accent-purple font-bold text-center">Bagels</h2>
             <div className="space-y-4">
               {menuItems.bagels.map((item, index) => (
                 <div key={index} className="menu-item-container">
                   <span className="menu-item-name text-color-grey-13 text-xl font-bold font-Ovo">{item.name}</span>
                   <div className="menu-item-dots"></div>
-                  <span className="menu-item-price text-2xl font-bold font-Ovo text-indigo-vibrant">{item.price}</span>
+                  <div className="menu-item-price text-lg font-bold font-Ovo text-accent-purple">
+                    {item.prices.small}
+                  </div>
                 </div>
               ))}
             </div>
           </div>
 
-                     {/* Croissants Section */}
-           <div style={{marginBottom: '2.5rem'}}>
-             <div className="text-center mb-12">
-               <div className="text-red-vibrant font-normal font-Ovo mb-4 text-center" style={{fontSize: '3rem'}}>
-                 Croissants
-               </div>
-               <div className="text-color-grey-13 text-2xl font-normal font-Quicksand">Buttery, flaky French pastries baked daily</div>
-             </div>
-             <div className="space-y-4">
-               {menuItems.croissants.map((item, index) => (
-                 <div key={index} className="menu-item-container">
-                   <span className="menu-item-name text-color-grey-13 text-xl font-bold font-Ovo">{item.name}</span>
-                   <div className="menu-item-dots"></div>
-                   <span className="menu-item-price text-2xl font-bold font-Ovo text-red-vibrant">{item.price}</span>
-                 </div>
-               ))}
-             </div>
-           </div>
-
-                       {/* Food Extras Section */}
-            <div style={{marginBottom: '0.5rem'}}>
-             <div className="text-center mb-12">
-                               <div className="text-yellow-vibrant font-normal font-Ovo mb-4 text-center" style={{fontSize: '3rem'}}>
-                 Custom Add-Ons
-               </div>
-               <div className="text-color-grey-13 text-2xl font-normal font-Quicksand">Customize your bagel or croissant with these delicious add-ons</div>
-             </div>
-             <div className="space-y-4">
-               {menuItems.foodExtras.map((item, index) => (
-                 <div key={index} className="menu-item-container">
-                   <span className="menu-item-name text-color-grey-13 text-xl font-bold font-Ovo">{item.name}</span>
-                   <div className="menu-item-dots"></div>
-                   <span className="menu-item-price text-2xl font-bold font-Ovo text-yellow-vibrant">{item.price}</span>
-                 </div>
-               ))}
-             </div>
-           </div>
-
-        </div>
-
-                 {/* Call to Action Section - Full Width */}
-         <section className="py-20 px-8 bg-gray-50">
-           <div className="max-w-4xl mx-auto text-center">
-             <div className="text-color-grey-13 text-4xl font-normal font-Ovo mb-6">Ready to Taste the Difference?</div>
-                                                     <div className="text-color-grey-13 text-xl font-normal font-Quicksand mb-8 max-w-2xl mx-auto">
-                 Come visit us and experience our carefully crafted coffee, soothing teas, and fresh bagels in our cozy, artistic atmosphere.
-               </div>
-                         <div className="flex flex-col sm:flex-row gap-4 justify-center">
-               <Link to="/" className="inline-block bg-orange-600 hover:bg-orange-700 text-white px-8 py-4 rounded-lg text-xl font-medium font-Quicksand transition-colors">
-                 Back to Home
-               </Link>
-               <Link to="/about" className="inline-block bg-gray-800 hover:bg-gray-900 text-white px-8 py-4 rounded-lg text-xl font-medium font-Quicksand transition-colors">
-                 About Us
-               </Link>
-             </div>
+          {/* Croissants */}
+          <div className="mb-16">
+            <h2 className="text-4xl mb-8 text-accent-blue font-bold text-center">Croissants</h2>
+            <div className="space-y-4">
+              {menuItems.croissants.map((item, index) => (
+                <div key={index} className="menu-item-container">
+                  <span className="menu-item-name text-color-grey-13 text-xl font-bold font-Ovo">{item.name}</span>
+                  <div className="menu-item-dots"></div>
+                  <div className="menu-item-price text-lg font-bold font-Ovo text-accent-blue">
+                    {item.prices.small}
+                  </div>
+                </div>
+              ))}
+            </div>
           </div>
-        </section>
 
-                                                     {/* Footer */}
-          <footer className="bg-gray-800 text-white py-12 px-8" style={{fontFamily: 'system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif'}}>
-            <div className="max-w-6xl mx-auto">
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
-                {/* Location & Hours */}
-                <div className="text-center">
-                  <h3 className="text-xl mb-4">Location & Hours</h3>
-                  <div className="mb-4">
-                    <h4 className="font-bold mb-2">Visit Us</h4>
-                    <p className="text-gray-300 leading-relaxed">
-                      2960 Clement St, San Francisco CA 94121
-                    </p>
-                  </div>
-                  <div>
-                    <h4 className="font-bold mb-2">Store Hours</h4>
-                    <p className="text-gray-300">
-                      Monday-Sunday 8:00 AM - 5:00 PM
-                    </p>
+          {/* Custom Add-Ons */}
+          <div className="mb-16">
+            <h2 className="text-4xl mb-8 text-accent-green font-bold text-center">Custom Add-Ons</h2>
+            <div className="space-y-4">
+              {menuItems.addons.map((item, index) => (
+                <div key={index} className="menu-item-container">
+                  <span className="menu-item-name text-color-grey-13 text-xl font-bold font-Ovo">{item.name}</span>
+                  <div className="menu-item-dots"></div>
+                  <div className="menu-item-price text-lg font-bold font-Ovo text-accent-green">
+                    {item.prices.small}
                   </div>
                 </div>
-                
-                {/* Contact Information */}
-                <div className="text-center">
-                  <h3 className="text-xl mb-4">Contact Us</h3>
-                  <div className="flex flex-col gap-2">
-                    <div className="flex items-center justify-center gap-2">
-                      <PhoneIcon className="text-orange-600" />
-                      <a href="tel:+14153797119" className="text-gray-300 no-underline hover:text-white transition-colors">
-                        (415) 379-7119
-                      </a>
-                    </div>
-                    <div className="flex items-center justify-center gap-2">
-                      <MailIcon className="text-orange-600" />
-                      <a href="mailto:support@theartbistro.site" className="text-gray-300 no-underline hover:text-white transition-colors">
-                        support@theartbistro.site
-                      </a>
-                    </div>
-                  </div>
-                </div>
-                
-                {/* More Information */}
-                <div className="text-center">
-                  <h3 className="text-xl mb-4">More Information</h3>
-                  <div className="flex flex-col gap-2">
-                    <Link to="/about" className="text-gray-300 no-underline hover:text-white transition-colors">Our Story</Link>
-                    <Link to="/menu" className="text-gray-300 no-underline hover:text-white transition-colors">Our Menu</Link>
-                    <Link to="/contact" className="text-gray-300 no-underline hover:text-white transition-colors">Contact</Link>
-                  </div>
-                </div>
-              </div>
-              
-                          <div className="border-t border-gray-600 pt-8 text-center">
-              <p className="text-gray-300">
-                Copyright © 2025 <span>The Art Bistro</span>.
-              </p>
+              ))}
             </div>
-            </div>
-          </footer>
+          </div>
+
+          {/* Call to Action */}
+          <div className="text-center mt-16">
+            <p className="text-xl text-gray-600 mb-8">
+              Ready to experience our delicious menu? Visit us today!
+            </p>
+            <Link to="/contact" className="btn btn-accent-purple px-8 py-4 text-lg">
+              Get Directions
+            </Link>
+          </div>
+        </div>
       </div>
     </div>
   );
