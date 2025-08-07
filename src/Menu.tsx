@@ -94,28 +94,28 @@ const Menu = () => {
   };
 
     return (
-    <div className="relative bg-neutral-700 font-sans">
+    <div className="relative bg-gradient-rainbow font-sans">
       <div className="w-full min-h-screen bg-color-white-solid">
                                     {/* Announcement Bar */}
-        <div className="fixed top-0 left-0 right-0 z-50 bg-white border-b border-gray-200">
+        <div className="fixed top-0 left-0 right-0 z-50 bg-gradient-sunset border-b border-pink-vibrant">
           <div className="px-20 py-2 text-center">
-                       <p className="text-sm text-black font-medium">
-                           Pickup orders can be made by phone call at <a href="tel:+14153797119" className="text-orange-600 hover:text-orange-700 transition-colors">(415) 379-7119</a> • We are a cash-only business
+                       <p className="text-sm text-white font-medium">
+                           Pickup orders can be made by phone call at <a href="tel:+14153797119" className="text-yellow-vibrant hover:text-white transition-colors font-bold">(415) 379-7119</a> • We are a cash-only business
            </p>
           </div>
         </div>
 
                                                                          {/* Navigation */}
-            <nav className="bg-gray-800 px-20 py-8 shadow-md fixed top-0 left-0 right-0 z-50 font-sans" style={{marginTop: '32px'}}>
+            <nav className="bg-gradient-purple-pink px-20 py-8 shadow-md fixed top-0 left-0 right-0 z-50 font-sans" style={{marginTop: '32px'}}>
             <div className="flex justify-between items-center">
-              <Link to="/" className="text-2xl font-bold text-orange-600 no-underline">
+              <Link to="/" className="text-2xl font-bold text-gradient-rainbow no-underline">
                 The Art Bistro
               </Link>
               <div className="flex gap-8">
-                <Link to="/" className="text-white no-underline font-bold text-xl">Home</Link>
-                <Link to="/about" className="text-white no-underline font-bold text-xl">About Us</Link>
-                <Link to="/menu" className="text-white no-underline font-bold text-xl">Menu</Link>
-                <Link to="/contact" className="text-white no-underline font-bold text-xl">Contact</Link>
+                <Link to="/" className="text-white no-underline font-bold text-xl hover:text-pink-vibrant transition-colors">Home</Link>
+                <Link to="/about" className="text-white no-underline font-bold text-xl hover:text-blue-vibrant transition-colors">About Us</Link>
+                <Link to="/menu" className="text-white no-underline font-bold text-xl hover:text-green-vibrant transition-colors">Menu</Link>
+                <Link to="/contact" className="text-white no-underline font-bold text-xl hover:text-yellow-vibrant transition-colors">Contact</Link>
               </div>
             </div>
           </nav>
@@ -133,7 +133,7 @@ const Menu = () => {
           {/* Coffee Section */}
           <div style={{marginBottom: '2.5rem'}}>
             <div className="text-center mb-12">
-              <div className="text-color-grey-13 font-normal font-Ovo mb-4 text-center" style={{color: '#D2691E', fontSize: '3rem'}}>
+              <div className="text-purple-vibrant font-normal font-Ovo mb-4 text-center" style={{fontSize: '3rem'}}>
                 Espresso Bar
               </div>
               <div className="text-color-grey-13 text-2xl font-normal font-Quicksand">All drinks available iced, decaf, or any way you like</div>
@@ -143,8 +143,8 @@ const Menu = () => {
                 <div key={index} className="menu-item-container">
                   <span className="menu-item-name text-color-grey-13 text-xl font-bold font-Ovo">{item.name}</span>
                   <div className="menu-item-dots"></div>
-                  <div className="menu-item-price text-lg font-bold font-Ovo" style={{color: '#D2691E'}}>
-                    <span className="text-lg font-bold bg-orange-100 px-2 py-1 rounded mr-1">S</span> {item.prices.small} <span className="mx-2">|</span> <span className="text-lg font-bold bg-orange-100 px-2 py-1 rounded mr-1">M</span> {item.prices.medium}{item.prices.large && <><span className="mx-2">|</span> <span className="text-lg font-bold bg-orange-100 px-2 py-1 rounded mr-1">L</span> {item.prices.large}</>}
+                  <div className="menu-item-price text-lg font-bold font-Ovo text-purple-vibrant">
+                    <span className="text-lg font-bold bg-purple-vibrant text-white px-2 py-1 rounded mr-1">S</span> {item.prices.small} <span className="mx-2">|</span> <span className="text-lg font-bold bg-purple-vibrant text-white px-2 py-1 rounded mr-1">M</span> {item.prices.medium}{item.prices.large && <><span className="mx-2">|</span> <span className="text-lg font-bold bg-purple-vibrant text-white px-2 py-1 rounded mr-1">L</span> {item.prices.large}</>}
                   </div>
                 </div>
               ))}
@@ -154,7 +154,7 @@ const Menu = () => {
           {/* The Uncoffees Section */}
           <div style={{marginBottom: '2.5rem'}}>
             <div className="text-center mb-12">
-              <div className="text-color-grey-13 font-normal font-Ovo mb-4 text-center" style={{color: '#D2691E', fontSize: '3rem'}}>
+              <div className="text-blue-vibrant font-normal font-Ovo mb-4 text-center" style={{fontSize: '3rem'}}>
                 The Uncoffees
               </div>
               <div className="text-color-grey-13 text-2xl font-normal font-Quicksand">Warm, comforting beverages without the caffeine</div>
@@ -164,13 +164,13 @@ const Menu = () => {
                 <div key={index} className="menu-item-container">
                   <span className="menu-item-name text-color-grey-13 text-xl font-bold font-Ovo">{item.name}</span>
                   <div className="menu-item-dots"></div>
-                  <div className="menu-item-price text-lg font-bold font-Ovo" style={{color: '#D2691E'}}>
+                  <div className="menu-item-price text-lg font-bold font-Ovo text-blue-vibrant">
                     {item.prices.small && item.prices.large ? (
                       // Full S|M|L display
-                      <><span className="text-lg font-bold bg-orange-100 px-2 py-1 rounded mr-1">S</span> {item.prices.small} <span className="mx-2">|</span> <span className="text-lg font-bold bg-orange-100 px-2 py-1 rounded mr-1">M</span> {item.prices.medium} <span className="mx-2">|</span> <span className="text-lg font-bold bg-orange-100 px-2 py-1 rounded mr-1">L</span> {item.prices.large}</>
+                      <><span className="text-lg font-bold bg-blue-vibrant text-white px-2 py-1 rounded mr-1">S</span> {item.prices.small} <span className="mx-2">|</span> <span className="text-lg font-bold bg-blue-vibrant text-white px-2 py-1 rounded mr-1">M</span> {item.prices.medium} <span className="mx-2">|</span> <span className="text-lg font-bold bg-blue-vibrant text-white px-2 py-1 rounded mr-1">L</span> {item.prices.large}</>
                     ) : item.prices.small ? (
                       // S|M display (no large)
-                      <><span className="text-lg font-bold bg-orange-100 px-2 py-1 rounded mr-1">S</span> {item.prices.small} <span className="mx-2">|</span> <span className="text-lg font-bold bg-orange-100 px-2 py-1 rounded mr-1">M</span> {item.prices.medium}</>
+                      <><span className="text-lg font-bold bg-blue-vibrant text-white px-2 py-1 rounded mr-1">S</span> {item.prices.small} <span className="mx-2">|</span> <span className="text-lg font-bold bg-blue-vibrant text-white px-2 py-1 rounded mr-1">M</span> {item.prices.medium}</>
                     ) : (
                       // Single size (medium only)
                       <>{item.prices.medium}</>
@@ -184,7 +184,7 @@ const Menu = () => {
           {/* Blended Frappes Section */}
           <div style={{marginBottom: '2.5rem'}}>
             <div className="text-center mb-12">
-              <div className="text-color-grey-13 font-normal font-Ovo mb-4 text-center" style={{color: '#D2691E', fontSize: '3rem'}}>
+              <div className="text-green-vibrant font-normal font-Ovo mb-4 text-center" style={{fontSize: '3rem'}}>
                 Blended Frappes
               </div>
               <div className="text-color-grey-13 text-2xl font-normal font-Quicksand">Cool, creamy blended drinks perfect for any season, available regular or decaf</div>
@@ -194,13 +194,13 @@ const Menu = () => {
                 <div key={index} className="menu-item-container">
                   <span className="menu-item-name text-color-grey-13 text-xl font-bold font-Ovo">{item.name}</span>
                   <div className="menu-item-dots"></div>
-                  <div className="menu-item-price text-lg font-bold font-Ovo" style={{color: '#D2691E'}}>
+                  <div className="menu-item-price text-lg font-bold font-Ovo text-green-vibrant">
                     {item.prices.small && item.prices.large ? (
                       // Full S|M|L display
-                      <><span className="text-lg font-bold bg-orange-100 px-2 py-1 rounded mr-1">S</span> {item.prices.small} <span className="mx-2">|</span> <span className="text-lg font-bold bg-orange-100 px-2 py-1 rounded mr-1">M</span> {item.prices.medium} <span className="mx-2">|</span> <span className="text-lg font-bold bg-orange-100 px-2 py-1 rounded mr-1">L</span> {item.prices.large}</>
+                      <><span className="text-lg font-bold bg-green-vibrant text-white px-2 py-1 rounded mr-1">S</span> {item.prices.small} <span className="mx-2">|</span> <span className="text-lg font-bold bg-green-vibrant text-white px-2 py-1 rounded mr-1">M</span> {item.prices.medium} <span className="mx-2">|</span> <span className="text-lg font-bold bg-green-vibrant text-white px-2 py-1 rounded mr-1">L</span> {item.prices.large}</>
                     ) : item.prices.small ? (
                       // S|M display (no large)
-                      <><span className="text-lg font-bold bg-orange-100 px-2 py-1 rounded mr-1">S</span> {item.prices.small} <span className="mx-2">|</span> <span className="text-lg font-bold bg-orange-100 px-2 py-1 rounded mr-1">M</span> {item.prices.medium}</>
+                      <><span className="text-lg font-bold bg-green-vibrant text-white px-2 py-1 rounded mr-1">S</span> {item.prices.small} <span className="mx-2">|</span> <span className="text-lg font-bold bg-green-vibrant text-white px-2 py-1 rounded mr-1">M</span> {item.prices.medium}</>
                     ) : (
                       // Single size (medium only)
                       <>{item.prices.medium}</>
@@ -214,7 +214,7 @@ const Menu = () => {
           {/* Creative Extras Section */}
           <div style={{marginBottom: '2.5rem'}}>
             <div className="text-center mb-12">
-              <div className="text-color-grey-13 font-normal font-Ovo mb-4 text-center" style={{color: '#D2691E', fontSize: '3rem'}}>
+              <div className="text-pink-vibrant font-normal font-Ovo mb-4 text-center" style={{fontSize: '3rem'}}>
                 Creative Extras
               </div>
               <div className="text-color-grey-13 text-2xl font-normal font-Quicksand">Customize your perfect drink with our add-ons</div>
@@ -224,7 +224,7 @@ const Menu = () => {
                 <div key={index} className="menu-item-container">
                   <span className="menu-item-name text-color-grey-13 text-xl font-bold font-Ovo">{item.name}</span>
                   <div className="menu-item-dots"></div>
-                  <span className="menu-item-price text-2xl font-bold font-Ovo" style={{color: '#D2691E'}}>{item.price}</span>
+                  <span className="menu-item-price text-2xl font-bold font-Ovo text-pink-vibrant">{item.price}</span>
                 </div>
               ))}
             </div>
@@ -233,7 +233,7 @@ const Menu = () => {
           {/* Herb Teas Section */}
           <div style={{marginBottom: '2.5rem'}}>
             <div className="text-center mb-12">
-              <div className="text-color-grey-13 font-normal font-Ovo mb-4 text-center" style={{color: '#D2691E', fontSize: '3rem'}}>
+              <div className="text-teal-vibrant font-normal font-Ovo mb-4 text-center" style={{fontSize: '3rem'}}>
                 Herb Teas
               </div>
               <div className="text-color-grey-13 text-2xl font-normal font-Quicksand">Soothing herbal blends for relaxation and wellness</div>
@@ -243,7 +243,7 @@ const Menu = () => {
                 <div key={index} className="menu-item-container">
                   <span className="menu-item-name text-color-grey-13 text-xl font-bold font-Ovo">{item.name}</span>
                   <div className="menu-item-dots"></div>
-                  <span className="menu-item-price text-2xl font-bold font-Ovo" style={{color: '#D2691E'}}>{item.price}</span>
+                  <span className="menu-item-price text-2xl font-bold font-Ovo text-teal-vibrant">{item.price}</span>
                 </div>
               ))}
             </div>
@@ -252,7 +252,7 @@ const Menu = () => {
                      {/* Bagels Section */}
            <div style={{marginBottom: '2.5rem'}}>
              <div className="text-center mb-12">
-               <div className="text-color-grey-13 font-normal font-Ovo mb-4 text-center" style={{color: '#D2691E', fontSize: '3rem'}}>
+               <div className="text-indigo-vibrant font-normal font-Ovo mb-4 text-center" style={{fontSize: '3rem'}}>
                  Bagels
                </div>
                                <div className="text-color-grey-13 text-2xl font-normal font-Quicksand">Served on freshly made Asiago, All Seeded, Sesame, Plain, Cinnamon Raisin, or Whole Wheat bagels</div>
@@ -262,7 +262,7 @@ const Menu = () => {
                 <div key={index} className="menu-item-container">
                   <span className="menu-item-name text-color-grey-13 text-xl font-bold font-Ovo">{item.name}</span>
                   <div className="menu-item-dots"></div>
-                  <span className="menu-item-price text-2xl font-bold font-Ovo" style={{color: '#D2691E'}}>{item.price}</span>
+                  <span className="menu-item-price text-2xl font-bold font-Ovo text-indigo-vibrant">{item.price}</span>
                 </div>
               ))}
             </div>
@@ -271,7 +271,7 @@ const Menu = () => {
                      {/* Croissants Section */}
            <div style={{marginBottom: '2.5rem'}}>
              <div className="text-center mb-12">
-               <div className="text-color-grey-13 font-normal font-Ovo mb-4 text-center" style={{color: '#D2691E', fontSize: '3rem'}}>
+               <div className="text-red-vibrant font-normal font-Ovo mb-4 text-center" style={{fontSize: '3rem'}}>
                  Croissants
                </div>
                <div className="text-color-grey-13 text-2xl font-normal font-Quicksand">Buttery, flaky French pastries baked daily</div>
@@ -281,7 +281,7 @@ const Menu = () => {
                  <div key={index} className="menu-item-container">
                    <span className="menu-item-name text-color-grey-13 text-xl font-bold font-Ovo">{item.name}</span>
                    <div className="menu-item-dots"></div>
-                   <span className="menu-item-price text-2xl font-bold font-Ovo" style={{color: '#D2691E'}}>{item.price}</span>
+                   <span className="menu-item-price text-2xl font-bold font-Ovo text-red-vibrant">{item.price}</span>
                  </div>
                ))}
              </div>
@@ -290,7 +290,7 @@ const Menu = () => {
                        {/* Food Extras Section */}
             <div style={{marginBottom: '0.5rem'}}>
              <div className="text-center mb-12">
-                               <div className="text-color-grey-13 font-normal font-Ovo mb-4 text-center" style={{color: '#D2691E', fontSize: '3rem'}}>
+                               <div className="text-yellow-vibrant font-normal font-Ovo mb-4 text-center" style={{fontSize: '3rem'}}>
                  Custom Add-Ons
                </div>
                <div className="text-color-grey-13 text-2xl font-normal font-Quicksand">Customize your bagel or croissant with these delicious add-ons</div>
@@ -300,7 +300,7 @@ const Menu = () => {
                  <div key={index} className="menu-item-container">
                    <span className="menu-item-name text-color-grey-13 text-xl font-bold font-Ovo">{item.name}</span>
                    <div className="menu-item-dots"></div>
-                   <span className="menu-item-price text-2xl font-bold font-Ovo" style={{color: '#D2691E'}}>{item.price}</span>
+                   <span className="menu-item-price text-2xl font-bold font-Ovo text-yellow-vibrant">{item.price}</span>
                  </div>
                ))}
              </div>

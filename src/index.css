@@ -36,6 +36,25 @@ code {
 .text-color-grey-13 { color: #1A1A1A; }
 .text-color-spring-green-19 { color: #00FF88; }
 
+/* New colorful utility classes */
+.bg-purple-vibrant { background-color: #8B5CF6; }
+.bg-pink-vibrant { background-color: #EC4899; }
+.bg-blue-vibrant { background-color: #3B82F6; }
+.bg-green-vibrant { background-color: #10B981; }
+.bg-yellow-vibrant { background-color: #F59E0B; }
+.bg-red-vibrant { background-color: #EF4444; }
+.bg-teal-vibrant { background-color: #14B8A6; }
+.bg-indigo-vibrant { background-color: #6366F1; }
+
+.text-purple-vibrant { color: #8B5CF6; }
+.text-pink-vibrant { color: #EC4899; }
+.text-blue-vibrant { color: #3B82F6; }
+.text-green-vibrant { color: #10B981; }
+.text-yellow-vibrant { color: #F59E0B; }
+.text-red-vibrant { color: #EF4444; }
+.text-teal-vibrant { color: #14B8A6; }
+.text-indigo-vibrant { color: #6366F1; }
+
 .font-Ovo { font-family: 'Ovo', serif; }
 .font-Quicksand { font-family: 'Quicksand', sans-serif; }
 
@@ -95,7 +114,7 @@ code {
 .border-white { border-color: #FFFFFF; }
 .opacity-40 { opacity: 0.4; }
 
-/* Gradient backgrounds */
+/* Enhanced gradient backgrounds with more vibrant colors */
 .bg-gradient-amber {
   background: linear-gradient(135deg, #92400e, #b45309, #d97706);
 }
@@ -112,21 +131,62 @@ code {
   background: linear-gradient(135deg, #f59e0b, #d97706);
 }
 
-/* Hero section styles */
+/* New vibrant gradient backgrounds */
+.bg-gradient-rainbow {
+  background: linear-gradient(135deg, #FF6B6B, #4ECDC4, #45B7D1, #96CEB4, #FFEAA7, #DDA0DD, #98D8C8);
+}
+
+.bg-gradient-sunset {
+  background: linear-gradient(135deg, #FF6B6B, #FF8E53, #FFA726, #FFB74D, #FFCC02);
+}
+
+.bg-gradient-ocean {
+  background: linear-gradient(135deg, #667eea, #764ba2, #f093fb, #f5576c);
+}
+
+.bg-gradient-forest {
+  background: linear-gradient(135deg, #11998e, #38ef7d, #56ab2f, #a8e6cf);
+}
+
+.bg-gradient-purple-pink {
+  background: linear-gradient(135deg, #667eea, #764ba2, #f093fb, #f5576c);
+}
+
+.bg-gradient-blue-green {
+  background: linear-gradient(135deg, #4facfe, #00f2fe, #43e97b, #38f9d7);
+}
+
+.bg-gradient-warm {
+  background: linear-gradient(135deg, #fa709a, #fee140, #ff9a9e, #fecfef);
+}
+
+.bg-gradient-cool {
+  background: linear-gradient(135deg, #a8edea, #fed6e3, #ffecd2, #fcb69f);
+}
+
+/* Hero section styles with enhanced colors */
 .hero-bg {
-  background: linear-gradient(135deg, #92400e, #b45309, #d97706);
+  background: linear-gradient(135deg, #667eea, #764ba2, #f093fb, #f5576c);
 }
 
 .hero-overlay {
-  background-color: rgba(26, 26, 26, 0.4);
+  background-color: rgba(26, 26, 26, 0.3);
 }
 
-/* Card styles */
+/* Enhanced card styles with colorful borders and shadows */
 .card {
-  background: #1A1A1A;
-  border-radius: 0.5rem;
-  border: 2px solid #1A1A1A;
+  background: #FFFFFF;
+  border-radius: 1rem;
+  border: 3px solid transparent;
+  background-clip: padding-box;
   overflow: hidden;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
 }
 
 .card-image {
@@ -140,19 +200,40 @@ code {
   font-family: 'Ovo', serif;
 }
 
-/* Button styles */
+/* Colorful card variants */
+.card-purple {
+  border-image: linear-gradient(45deg, #8B5CF6, #EC4899) 1;
+}
+
+.card-blue {
+  border-image: linear-gradient(45deg, #3B82F6, #14B8A6) 1;
+}
+
+.card-green {
+  border-image: linear-gradient(45deg, #10B981, #F59E0B) 1;
+}
+
+.card-pink {
+  border-image: linear-gradient(45deg, #EC4899, #F59E0B) 1;
+}
+
+/* Enhanced button styles with colorful variants */
 .btn {
   display: inline-flex;
   justify-content: center;
   align-items: center;
   border-radius: 30px;
-  border: 1px solid;
+  border: 2px solid;
   cursor: pointer;
-  transition: all 0.2s;
+  transition: all 0.3s ease;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
 }
 
 .btn:hover {
-  opacity: 0.9;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
 }
 
 .btn-white {
@@ -171,6 +252,98 @@ code {
   background: transparent;
   color: white;
   border-color: white;
+}
+
+/* New colorful button variants */
+.btn-purple {
+  background: linear-gradient(135deg, #8B5CF6, #EC4899);
+  color: white;
+  border-color: transparent;
+}
+
+.btn-blue {
+  background: linear-gradient(135deg, #3B82F6, #14B8A6);
+  color: white;
+  border-color: transparent;
+}
+
+.btn-green {
+  background: linear-gradient(135deg, #10B981, #F59E0B);
+  color: white;
+  border-color: transparent;
+}
+
+.btn-pink {
+  background: linear-gradient(135deg, #EC4899, #F59E0B);
+  color: white;
+  border-color: transparent;
+}
+
+.btn-rainbow {
+  background: linear-gradient(135deg, #FF6B6B, #4ECDC4, #45B7D1, #96CEB4, #FFEAA7);
+  color: white;
+  border-color: transparent;
+}
+
+/* Colorful section backgrounds */
+.section-purple {
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  color: white;
+}
+
+.section-blue {
+  background: linear-gradient(135deg, #4facfe, #00f2fe);
+  color: white;
+}
+
+.section-green {
+  background: linear-gradient(135deg, #11998e, #38ef7d);
+  color: white;
+}
+
+.section-pink {
+  background: linear-gradient(135deg, #fa709a, #fee140);
+  color: white;
+}
+
+/* Colorful text effects */
+.text-gradient-rainbow {
+  background: linear-gradient(135deg, #FF6B6B, #4ECDC4, #45B7D1, #96CEB4, #FFEAA7, #DDA0DD, #98D8C8);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.text-gradient-sunset {
+  background: linear-gradient(135deg, #FF6B6B, #FF8E53, #FFA726, #FFB74D, #FFCC02);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Colorful dividers */
+.divider-rainbow {
+  height: 4px;
+  background: linear-gradient(90deg, #FF6B6B, #4ECDC4, #45B7D1, #96CEB4, #FFEAA7, #DDA0DD, #98D8C8);
+  border-radius: 2px;
+  margin: 2rem auto;
+  width: 100px;
+}
+
+.divider-purple {
+  height: 4px;
+  background: linear-gradient(90deg, #8B5CF6, #EC4899);
+  border-radius: 2px;
+  margin: 2rem auto;
+  width: 100px;
+}
+
+.divider-blue {
+  height: 4px;
+  background: linear-gradient(90deg, #3B82F6, #14B8A6);
+  border-radius: 2px;
+  margin: 2rem auto;
+  width: 100px;
 }
 
 /* Responsive */

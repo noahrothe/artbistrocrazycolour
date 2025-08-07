@@ -8,44 +8,44 @@ const MailIcon = FiMail as React.ComponentType<React.SVGProps<SVGSVGElement>>;
 
 const Contact = () => {
   return (
-    <div className="relative bg-neutral-700 font-sans">
+    <div className="relative bg-gradient-rainbow font-sans">
       <div className="w-full min-h-screen bg-color-white-solid">
         {/* Announcement Bar */}
-        <div className="fixed top-0 left-0 right-0 z-50 bg-white border-b border-gray-200">
+        <div className="fixed top-0 left-0 right-0 z-50 bg-gradient-sunset border-b border-pink-vibrant">
           <div className="px-20 py-2 text-center">
-            <p className="text-sm text-black font-medium">
-              Pickup orders can be made by phone call at <a href="tel:+14153797119" className="text-orange-600 hover:text-orange-700 transition-colors">(415) 379-7119</a> • We are a cash-only business
+            <p className="text-sm text-white font-medium">
+              Pickup orders can be made by phone call at <a href="tel:+14153797119" className="text-yellow-vibrant hover:text-white transition-colors font-bold">(415) 379-7119</a> • We are a cash-only business
             </p>
           </div>
         </div>
 
         {/* Navigation */}
-        <nav className="bg-gray-800 px-20 py-8 shadow-md fixed top-0 left-0 right-0 z-50 font-sans" style={{marginTop: '32px'}}>
+        <nav className="bg-gradient-purple-pink px-20 py-8 shadow-md fixed top-0 left-0 right-0 z-50 font-sans" style={{marginTop: '32px'}}>
           <div className="flex justify-between items-center">
-            <Link to="/" className="text-2xl font-bold text-orange-600 no-underline">
+            <Link to="/" className="text-2xl font-bold text-gradient-rainbow no-underline">
               The Art Bistro
             </Link>
             <div className="flex gap-8">
-              <Link to="/" className="text-white no-underline font-bold text-xl">Home</Link>
-              <Link to="/about" className="text-white no-underline font-bold text-xl">About Us</Link>
-              <Link to="/menu" className="text-white no-underline font-bold text-xl">Menu</Link>
-              <Link to="/contact" className="text-white no-underline font-bold text-xl">Contact</Link>
+              <Link to="/" className="text-white no-underline font-bold text-xl hover:text-pink-vibrant transition-colors">Home</Link>
+              <Link to="/about" className="text-white no-underline font-bold text-xl hover:text-blue-vibrant transition-colors">About Us</Link>
+              <Link to="/menu" className="text-white no-underline font-bold text-xl hover:text-green-vibrant transition-colors">Menu</Link>
+              <Link to="/contact" className="text-white no-underline font-bold text-xl hover:text-yellow-vibrant transition-colors">Contact</Link>
             </div>
           </div>
         </nav>
 
                 {/* Contact Information Section */}
-        <section className="py-20 px-8 bg-white" style={{marginTop: '140px'}}>
+        <section className="py-20 px-8 bg-gradient-blue-green" style={{marginTop: '140px'}}>
           <div className="max-w-6xl mx-auto">
                          <div className="text-center mb-16">
-               <h1 className="text-6xl mb-8 text-gray-800 font-sans">
+               <h1 className="text-6xl mb-8 text-white font-sans font-bold">
                  Contact Us
                </h1>
-               <p className="text-3xl text-gray-600 max-w-4xl mx-auto mb-10">
+               <p className="text-3xl text-white max-w-4xl mx-auto mb-10">
                  We'd love to hear from you and welcome you to our community
                </p>
-               <div className="w-20 h-1 bg-orange-600 mx-auto mb-10"></div>
-               <p className="text-2xl text-gray-600 max-w-4xl mx-auto">
+               <div className="divider-rainbow"></div>
+               <p className="text-2xl text-white max-w-4xl mx-auto">
                  Whether you have questions, want to place an order, or just want to say hello, 
                  we're here to help. Stop by for a visit or reach out to us directly.
                </p>

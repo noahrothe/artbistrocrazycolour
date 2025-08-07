@@ -58,39 +58,39 @@ const Home = () => {
   return (
     <div className="font-sans bg-color-grey-95">
              {/* Announcement Bar */}
-       <div className="fixed top-0 left-0 right-0 z-50 bg-white border-b border-gray-200">
+       <div className="fixed top-0 left-0 right-0 z-50 bg-gradient-sunset border-b border-pink-vibrant">
          <div className="px-20 py-2 text-center">
-           <p className="text-sm text-black font-medium">
-             Pickup orders can be made by phone call at <a href="tel:+14153797119" className="text-orange-600 hover:text-orange-700 transition-colors">(415) 379-7119</a> • We are a cash-only business
+           <p className="text-sm text-white font-medium">
+             Pickup orders can be made by phone call at <a href="tel:+14153797119" className="text-yellow-vibrant hover:text-white transition-colors font-bold">(415) 379-7119</a> • We are a cash-only business
            </p>
          </div>
        </div>
 
                            {/* Simple Text Navigation - Always visible */}
         <nav className="fixed top-0 left-0 right-0 z-50 px-20 py-8 flex justify-between items-center" style={{marginTop: '32px'}}>
-         <Link to="/" className="text-2xl font-bold text-white no-underline drop-shadow-lg">
+         <Link to="/" className="text-2xl font-bold text-gradient-rainbow no-underline drop-shadow-lg">
            The Art Bistro
          </Link>
          <div className="flex gap-8 items-center">
-                       <Link to="/" className="text-white no-underline font-medium text-xl drop-shadow-md">Home</Link>
-            <Link to="/about" className="text-white no-underline font-medium text-xl drop-shadow-md">About Us</Link>
-                        <Link to="/menu" className="text-white no-underline font-medium text-xl drop-shadow-md">Menu</Link>
-            <Link to="/contact" className="text-white no-underline font-medium text-xl drop-shadow-md">Contact</Link>
+                       <Link to="/" className="text-white no-underline font-medium text-xl drop-shadow-md hover:text-pink-vibrant transition-colors">Home</Link>
+            <Link to="/about" className="text-white no-underline font-medium text-xl drop-shadow-md hover:text-blue-vibrant transition-colors">About Us</Link>
+                        <Link to="/menu" className="text-white no-underline font-medium text-xl drop-shadow-md hover:text-green-vibrant transition-colors">Menu</Link>
+            <Link to="/contact" className="text-white no-underline font-medium text-xl drop-shadow-md hover:text-yellow-vibrant transition-colors">Contact</Link>
          </div>
        </nav>
 
              {/* Scrolled Navigation - Only visible when scrolled */}
        {isScrolled && (
-         <nav className="bg-gray-800 px-20 py-8 shadow-md fixed top-0 left-0 right-0 z-50 animate-slideDown" style={{marginTop: '32px'}}>
+         <nav className="bg-gradient-purple-pink px-20 py-8 shadow-md fixed top-0 left-0 right-0 z-50 animate-slideDown" style={{marginTop: '32px'}}>
            <div className="flex justify-between items-center">
-                           <Link to="/" className="text-2xl font-bold text-orange-600 no-underline">
+                           <Link to="/" className="text-2xl font-bold text-gradient-rainbow no-underline">
                 The Art Bistro
               </Link>
              <div className="flex gap-8">
-                               <Link to="/" className="text-white no-underline font-bold text-xl">Home</Link>
-                <Link to="/about" className="text-white no-underline font-bold text-xl">About Us</Link>
-                                <Link to="/menu" className="text-white no-underline font-bold text-xl">Menu</Link>
-                <Link to="/contact" className="text-white no-underline font-bold text-xl">Contact</Link>
+                               <Link to="/" className="text-white no-underline font-bold text-xl hover:text-pink-vibrant transition-colors">Home</Link>
+                <Link to="/about" className="text-white no-underline font-bold text-xl hover:text-blue-vibrant transition-colors">About Us</Link>
+                                <Link to="/menu" className="text-white no-underline font-bold text-xl hover:text-green-vibrant transition-colors">Menu</Link>
+                <Link to="/contact" className="text-white no-underline font-bold text-xl hover:text-yellow-vibrant transition-colors">Contact</Link>
              </div>
            </div>
          </nav>
@@ -98,29 +98,29 @@ const Home = () => {
 
       {/* Hero Section */}
       <section className="h-screen bg-cover bg-center flex items-center justify-center relative" style={{ backgroundImage: 'url(/coffee-hero.jpg)' }}>
-        <div className="absolute inset-0 bg-black bg-opacity-30"></div>
+        <div className="absolute inset-0 bg-gradient-ocean bg-opacity-40"></div>
         <div className="relative z-10 text-center text-white px-8 max-w-4xl">
-          <h1 className="text-6xl mb-4 font-bold">
+          <h1 className="text-6xl mb-4 font-bold text-gradient-rainbow">
             Welcome to The Art Bistro
           </h1>
           <p className="text-4xl mb-8 opacity-90">
             Where creativity meets comfort in the heart of San Francisco
           </p>
-          <Link to="/menu" className="inline-block bg-white text-orange-600 px-8 py-4 no-underline rounded font-bold text-lg">
+          <Link to="/menu" className="btn btn-rainbow px-8 py-4 text-lg">
             Explore Our Menu
           </Link>
         </div>
       </section>
 
       {/* About Section */}
-      <section className="py-16 px-8 bg-white">
+      <section className="py-16 px-8 bg-gradient-warm">
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-12">
-            <h2 className="text-5xl mb-4 text-gray-800">
+            <h2 className="text-5xl mb-4 text-white font-bold">
               Our Creative Haven
             </h2>
-            <div className="w-15 h-1 bg-orange-600 mx-auto mb-4"></div>
-            <p className="text-2xl text-gray-600 max-w-4xl mx-auto leading-relaxed">
+            <div className="divider-rainbow"></div>
+            <p className="text-2xl text-white max-w-4xl mx-auto leading-relaxed">
               Art Bistro is a vibrant coffee shop in the heart of San Francisco where creativity meets comfort. 
               We celebrate the artistic spirit of our city with handcrafted coffee, locally-sourced ingredients, 
               and a space that inspires. From our signature pour-over coffee to our artisanal pastries, 
@@ -130,36 +130,36 @@ const Home = () => {
           
           {/* Features Grid */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            <div className="text-center p-8 bg-gray-50 rounded-lg">
-                        <div className="text-5xl mb-4 text-orange-600 flex justify-center">
-            <CoffeeIcon />
-          </div>
-              <h3 className="text-2xl mb-4 text-gray-800">
+            <div className="card card-purple text-center p-8">
+              <div className="text-5xl mb-4 text-purple-vibrant flex justify-center">
+                <CoffeeIcon />
+              </div>
+              <h3 className="text-2xl mb-4 text-purple-vibrant font-bold">
                 Fresh Daily
               </h3>
-              <p className="text-lg text-gray-600 leading-relaxed">
+              <p className="text-lg text-gray-700 leading-relaxed">
                 Our pastries and coffee are crafted fresh every morning with the finest ingredients.
               </p>
             </div>
-            <div className="text-center p-8 bg-gray-50 rounded-lg">
-                        <div className="text-5xl mb-4 text-orange-600 flex justify-center">
-            <ImageIcon />
-          </div>
-              <h3 className="text-2xl mb-4 text-gray-800">
+            <div className="card card-blue text-center p-8">
+              <div className="text-5xl mb-4 text-blue-vibrant flex justify-center">
+                <ImageIcon />
+              </div>
+              <h3 className="text-2xl mb-4 text-blue-vibrant font-bold">
                 Local Artists
               </h3>
-              <p className="text-lg text-gray-600 leading-relaxed">
+              <p className="text-lg text-gray-700 leading-relaxed">
                 We showcase rotating exhibitions from talented local artists in our community.
               </p>
             </div>
-            <div className="text-center p-8 bg-gray-50 rounded-lg">
-                        <div className="text-5xl mb-4 text-orange-600 flex justify-center">
-            <UsersIcon />
-          </div>
-              <h3 className="text-2xl mb-4 text-gray-800">
+            <div className="card card-green text-center p-8">
+              <div className="text-5xl mb-4 text-green-vibrant flex justify-center">
+                <UsersIcon />
+              </div>
+              <h3 className="text-2xl mb-4 text-green-vibrant font-bold">
                 Community
               </h3>
-              <p className="text-lg text-gray-600 leading-relaxed">
+              <p className="text-lg text-gray-700 leading-relaxed">
                 Join our community of artists, writers, and coffee enthusiasts in this cozy corner of creativity.
               </p>
             </div>
@@ -168,15 +168,15 @@ const Home = () => {
       </section>
 
              {/* Info Section */}
-       <section className="py-16 px-8 bg-color-grey-95">
+       <section className="py-16 px-8 bg-gradient-forest">
          <div className="max-w-6xl mx-auto">
            {/* Heading and Subtext */}
            <div className="text-center mb-12">
-             <h2 className="text-5xl mb-4 text-gray-800">
+             <h2 className="text-5xl mb-4 text-white font-bold">
                Our Location
              </h2>
-             <div className="w-15 h-1 bg-orange-600 mx-auto mb-4"></div>
-             <p className="text-2xl text-gray-600 max-w-4xl mx-auto leading-relaxed">
+             <div className="divider-blue"></div>
+             <p className="text-2xl text-white max-w-4xl mx-auto leading-relaxed">
                Conveniently located in San Francisco
              </p>
            </div>
